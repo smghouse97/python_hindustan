@@ -82,6 +82,19 @@ export class MemStorage implements IStorage {
     // Seed products
     const productsData = [
       {
+        name: "Colorful Gemstone Rings Collection",
+        slug: "colorful-gemstone-rings",
+        description: "Stunning 925 sterling silver rings with premium gemstones - Available in Pink Ruby, Blue Sapphire, Clear Crystal, and Green Emerald",
+        price: "3200.00",
+        originalPrice: "3800.00",
+        categoryId: Array.from(this.categories.values()).find(c => c.slug === "rings")?.id || null,
+        imageUrl: "/attached_assets/503638713_17907369432176345_7152228586991056769_n_1756148063010.webp",
+        isFeatured: true,
+        rating: "4.9",
+        reviewCount: 28,
+        specifications: "925 Sterling Silver, Available in 4 gemstone colors, Adjustable sizing, CZ stones",
+      },
+      {
         name: "Premium Silver Chain",
         slug: "premium-silver-chain",
         description: "Elegant 925 sterling silver chain with intricate design",
@@ -93,19 +106,6 @@ export class MemStorage implements IStorage {
         rating: "4.8",
         reviewCount: 24,
         specifications: "925 Sterling Silver, 18-inch length, Lobster clasp",
-      },
-      {
-        name: "Elegant Silver Ring",
-        slug: "elegant-silver-ring",
-        description: "925 sterling silver ring with premium finish",
-        price: "2800.00",
-        originalPrice: "3200.00",
-        categoryId: Array.from(this.categories.values()).find(c => c.slug === "rings")?.id || null,
-        imageUrl: "https://images.unsplash.com/photo-1602173574767-37ac01994b2a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
-        isFeatured: true,
-        rating: "4.9",
-        reviewCount: 18,
-        specifications: "925 Sterling Silver, Multiple sizes available, Polished finish",
       },
       {
         name: "Silver Drop Earrings",
@@ -165,7 +165,9 @@ export class MemStorage implements IStorage {
       const product: Product = {
         id: randomUUID(),
         ...prod,
-        images: [prod.imageUrl],
+        images: prod.slug === "colorful-gemstone-rings" ? 
+          [prod.imageUrl, prod.imageUrl, prod.imageUrl, prod.imageUrl] : 
+          [prod.imageUrl],
         inStock: true,
         createdAt: new Date(),
       };
@@ -231,6 +233,7 @@ export class MemStorage implements IStorage {
       categoryId: insertProduct.categoryId || null,
       specifications: insertProduct.specifications || null,
       inStock: insertProduct.inStock ?? true,
+      isFeatured: insertProduct.isFeatured ?? false,
       createdAt: new Date(),
     };
     this.products.set(product.id, product);
