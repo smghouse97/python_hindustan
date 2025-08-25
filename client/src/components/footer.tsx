@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import logoImage from "@assets/464042577_1067074037932084_3713556841687018611_n_1756147641191.jpg";
 
 export function Footer() {
   return (
@@ -7,11 +8,17 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
             <div className="flex items-center space-x-3 mb-4">
-              <img 
-                src="/attached_assets/464042577_1067074037932084_3713556841687018611_n_1756147641191.jpg" 
-                alt="925 SLMHIND Logo" 
-                className="h-12 w-12 object-contain"
-              />
+              <div className="relative">
+                <img 
+                  src={logoImage} 
+                  alt="925 SLMHIND Logo" 
+                  className="h-14 w-14 object-contain filter brightness-110 contrast-110 bg-white rounded-lg p-1 border border-gray-600"
+                  style={{
+                    imageRendering: 'crisp-edges',
+                    transform: 'translateZ(0)',
+                  }}
+                />
+              </div>
               <div>
                 <h1 className="font-poppins font-bold text-xl">Hindustan Silvers</h1>
                 <p className="text-xs text-gray-400">925 Sterling Silver</p>
