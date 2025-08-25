@@ -113,7 +113,7 @@ export default function Home() {
               Best Sellers
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Customer favorites from our 925 sterling silver collection
+              Authentic handcrafted jewelry featuring real product photos from our Salem showroom
             </p>
           </div>
 
