@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { useCart } from "@/contexts/cart-context";
 import { useState } from "react";
 import { CartSidebar } from "./cart-sidebar";
+import logoImage from "@assets/464042577_1067074037932084_3713556841687018611_n_1756147641191.jpg";
 
 export function Header() {
   const [location] = useLocation();
@@ -27,11 +28,17 @@ export function Header() {
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
             <Link href="/" className="flex items-center space-x-3" data-testid="link-home">
-              <img 
-                src="/attached_assets/464042577_1067074037932084_3713556841687018611_n_1756147641191.jpg" 
-                alt="925 SLMHIND Logo" 
-                className="h-12 w-12 object-contain"
-              />
+              <div className="relative">
+                <img 
+                  src={logoImage} 
+                  alt="925 SLMHIND Logo" 
+                  className="h-14 w-14 object-contain filter drop-shadow-sm bg-white rounded-lg p-1 border border-gray-100"
+                  style={{
+                    imageRendering: 'crisp-edges',
+                    transform: 'translateZ(0)',
+                  }}
+                />
+              </div>
               <div>
                 <h1 className="font-poppins font-bold text-xl text-primary">Hindustan Silvers</h1>
                 <p className="text-xs text-gray-500">925 Sterling Silver</p>
