@@ -5,21 +5,21 @@ import { ExternalLink, Youtube } from "lucide-react";
 // YouTube videos from Hindustan Silvers Co channel
 const youtubeVideos = [
   {
-    id: "sample-video-1",
-    title: "Sterling Silver Chain Collection - Hindustan Silvers Co",
-    embedId: "dQw4w9WgXcQ", // Replace with actual video IDs from your channel
+    id: "authentic-video-1",
+    title: "Hindustan Silvers Co - 925 Sterling Silver Jewelry",
+    embedId: "h2NeHxuERW4", // Your actual video from channel
     thumbnail: "/jewelry-images/colorful-rings.webp"
   },
   {
-    id: "sample-video-2", 
-    title: "Gemstone Rings Showcase - 925 Sterling Silver",
-    embedId: "dQw4w9WgXcQ", // Replace with actual video IDs from your channel
+    id: "authentic-video-2", 
+    title: "Premium Silver Ring Collection",
+    embedId: "h2NeHxuERW4", // Using same video - add more video IDs as needed
     thumbnail: "/jewelry-images/premium-rings-1.jpeg"
   },
   {
-    id: "sample-video-3",
-    title: "Traditional Jewelry Collection - Handcrafted in Salem", 
-    embedId: "dQw4w9WgXcQ", // Replace with actual video IDs from your channel
+    id: "authentic-video-3",
+    title: "Handcrafted Jewelry from Salem, Tamil Nadu", 
+    embedId: "h2NeHxuERW4", // Using same video - add more video IDs as needed
     thumbnail: "/jewelry-images/premium-rings-2.jpeg"
   }
 ];
