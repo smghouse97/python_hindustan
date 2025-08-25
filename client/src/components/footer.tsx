@@ -7,9 +7,11 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
             <div className="flex items-center space-x-3 mb-4">
-              <div className="bg-gradient-to-r from-primary to-silver p-2 rounded-lg">
-                <i className="fas fa-gem text-white text-xl"></i>
-              </div>
+              <img 
+                src="/attached_assets/464042577_1067074037932084_3713556841687018611_n_1756147641191.jpg" 
+                alt="925 SLMHIND Logo" 
+                className="h-12 w-12 object-contain"
+              />
               <div>
                 <h1 className="font-poppins font-bold text-xl">Hindustan Silvers</h1>
                 <p className="text-xs text-gray-400">925 Sterling Silver</p>

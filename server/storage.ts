@@ -87,7 +87,7 @@ export class MemStorage implements IStorage {
         description: "Elegant 925 sterling silver chain with intricate design",
         price: "3500.00",
         originalPrice: "4200.00",
-        categoryId: Array.from(this.categories.values()).find(c => c.slug === "chains")?.id,
+        categoryId: Array.from(this.categories.values()).find(c => c.slug === "chains")?.id || null,
         imageUrl: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
         isFeatured: true,
         rating: "4.8",
@@ -100,7 +100,7 @@ export class MemStorage implements IStorage {
         description: "925 sterling silver ring with premium finish",
         price: "2800.00",
         originalPrice: "3200.00",
-        categoryId: Array.from(this.categories.values()).find(c => c.slug === "rings")?.id,
+        categoryId: Array.from(this.categories.values()).find(c => c.slug === "rings")?.id || null,
         imageUrl: "https://images.unsplash.com/photo-1602173574767-37ac01994b2a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
         isFeatured: true,
         rating: "4.9",
@@ -113,7 +113,7 @@ export class MemStorage implements IStorage {
         description: "Delicate 925 silver earrings with elegant design",
         price: "1850.00",
         originalPrice: "2100.00",
-        categoryId: Array.from(this.categories.values()).find(c => c.slug === "earrings")?.id,
+        categoryId: Array.from(this.categories.values()).find(c => c.slug === "earrings")?.id || null,
         imageUrl: "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
         isFeatured: true,
         rating: "4.7",
@@ -126,7 +126,7 @@ export class MemStorage implements IStorage {
         description: "Traditional Indian design in 925 sterling silver",
         price: "3200.00",
         originalPrice: "3800.00",
-        categoryId: Array.from(this.categories.values()).find(c => c.slug === "bracelets")?.id,
+        categoryId: Array.from(this.categories.values()).find(c => c.slug === "bracelets")?.id || null,
         imageUrl: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
         isFeatured: true,
         rating: "4.9",
@@ -139,7 +139,7 @@ export class MemStorage implements IStorage {
         description: "Contemporary design with traditional touch",
         price: "4500.00",
         originalPrice: "5200.00",
-        categoryId: Array.from(this.categories.values()).find(c => c.slug === "necklaces")?.id,
+        categoryId: Array.from(this.categories.values()).find(c => c.slug === "necklaces")?.id || null,
         imageUrl: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
         isFeatured: false,
         rating: "4.8",
@@ -152,7 +152,7 @@ export class MemStorage implements IStorage {
         description: "Traditional anklet with modern appeal",
         price: "2200.00",
         originalPrice: "2600.00",
-        categoryId: Array.from(this.categories.values()).find(c => c.slug === "anklets")?.id,
+        categoryId: Array.from(this.categories.values()).find(c => c.slug === "anklets")?.id || null,
         imageUrl: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
         isFeatured: false,
         rating: "4.6",
@@ -186,6 +186,8 @@ export class MemStorage implements IStorage {
     const category: Category = {
       id: randomUUID(),
       ...insertCategory,
+      description: insertCategory.description || null,
+      imageUrl: insertCategory.imageUrl || null,
       createdAt: new Date(),
     };
     this.categories.set(category.id, category);
@@ -222,6 +224,13 @@ export class MemStorage implements IStorage {
     const product: Product = {
       id: randomUUID(),
       ...insertProduct,
+      description: insertProduct.description || null,
+      originalPrice: insertProduct.originalPrice || null,
+      imageUrl: insertProduct.imageUrl || null,
+      images: insertProduct.images || null,
+      categoryId: insertProduct.categoryId || null,
+      specifications: insertProduct.specifications || null,
+      inStock: insertProduct.inStock ?? true,
       createdAt: new Date(),
     };
     this.products.set(product.id, product);
@@ -259,7 +268,7 @@ export class MemStorage implements IStorage {
 
     if (existingItem) {
       // Update quantity
-      existingItem.quantity += insertItem.quantity;
+      existingItem.quantity += (insertItem.quantity || 1);
       this.cartItems.set(existingItem.id, existingItem);
       return existingItem;
     }
@@ -267,6 +276,8 @@ export class MemStorage implements IStorage {
     const cartItem: CartItem = {
       id: randomUUID(),
       ...insertItem,
+      productId: insertItem.productId || null,
+      quantity: insertItem.quantity || 1,
       createdAt: new Date(),
     };
     this.cartItems.set(cartItem.id, cartItem);
@@ -300,6 +311,8 @@ export class MemStorage implements IStorage {
     const order: Order = {
       id: randomUUID(),
       ...insertOrder,
+      customerEmail: insertOrder.customerEmail || null,
+      status: insertOrder.status || "pending",
       createdAt: new Date(),
     };
     this.orders.set(order.id, order);
@@ -319,6 +332,8 @@ export class MemStorage implements IStorage {
     const review: Review = {
       id: randomUUID(),
       ...insertReview,
+      productId: insertReview.productId || null,
+      comment: insertReview.comment || null,
       createdAt: new Date(),
     };
     this.reviews.set(review.id, review);
