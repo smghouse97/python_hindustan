@@ -6,6 +6,8 @@ import { Link } from "wouter";
 import { useCart } from "@/contexts/cart-context";
 import type { Product } from "@shared/schema";
 
+// Authentic product images from Instagram - using direct paths
+
 interface ProductCardProps {
   product: Product;
 }
@@ -23,14 +25,34 @@ export function ProductCard({ product }: ProductCardProps) {
     ? Math.round((1 - parseFloat(product.price) / parseFloat(product.originalPrice)) * 100)
     : 0;
 
+  // Get the authentic product image based on filename
+  const getProductImage = (imageUrl: string | null) => {
+    if (!imageUrl) return "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400";
+    
+    switch(imageUrl) {
+      case "colorful-gemstone-rings.webp":
+        return "/attached_assets/503638713_17907369432176345_7152228586991056769_n_1756148063010.webp";
+      case "premium-silver-rings-1.jpeg":
+        return "/attached_assets/510347116_17907368412176345_8878985786638020741_n_1756148063009.jpeg";
+      case "premium-silver-rings-2.jpeg":
+        return "/attached_assets/510128096_17907369087176345_8742743529195254700_n_1756148063009.jpeg";
+      default:
+        return imageUrl;
+    }
+  };
+
   return (
     <Card className="group hover:shadow-xl transition-all duration-300 overflow-hidden" data-testid={`card-product-${product.id}`}>
       <Link href={`/product/${product.slug}`}>
         <div className="relative">
           <img
-            src={product.imageUrl || "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"}
+            src={getProductImage(product.imageUrl)}
             alt={product.name}
-            className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+            className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300 filter brightness-110 contrast-110"
+            style={{
+              imageRendering: 'crisp-edges',
+              transform: 'translateZ(0)',
+            }}
             data-testid={`img-product-${product.id}`}
           />
           <div className="absolute top-4 right-4">
