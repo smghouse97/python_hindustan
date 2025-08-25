@@ -31,11 +31,11 @@ export function ProductCard({ product }: ProductCardProps) {
     
     switch(imageUrl) {
       case "colorful-gemstone-rings.webp":
-        return "/attached_assets/503638713_17907369432176345_7152228586991056769_n_1756148063010.webp";
+        return "/jewelry-images/colorful-rings.webp";
       case "premium-silver-rings-1.jpeg":
-        return "/attached_assets/510347116_17907368412176345_8878985786638020741_n_1756148063009.jpeg";
+        return "/jewelry-images/premium-rings-1.jpeg";
       case "premium-silver-rings-2.jpeg":
-        return "/attached_assets/510128096_17907369087176345_8742743529195254700_n_1756148063009.jpeg";
+        return "/jewelry-images/premium-rings-2.jpeg";
       default:
         return imageUrl;
     }
