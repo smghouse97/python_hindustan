@@ -7,6 +7,7 @@ import { Star } from "lucide-react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ProductCard } from "@/components/product-card";
+import { JewelryVideoShowcase } from "@/components/jewelry-video-showcase";
 import type { Category, Product } from "@shared/schema";
 
 export default function Home() {
@@ -132,6 +133,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Video Showcase Section */}
+      <JewelryVideoShowcase />
 
       {/* Trust Section */}
       <section className="py-16 bg-white">
